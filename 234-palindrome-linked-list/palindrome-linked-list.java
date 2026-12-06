@@ -10,23 +10,41 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        ArrayList<Integer> list = new ArrayList<>();
-        ListNode temp = head;
+        ListNode fast = head;
+        ListNode slow = head;
 
-        while(temp != null){
-            list.add(temp.val);
-            temp = temp.next;
+        //find the middle
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
         }
-        int left = 0;
-        int right = list.size() - 1;
 
-        while(left < right){
-            if(!list.get(left).equals(list.get(right))){
+        //reverse the second string
+        ListNode second = reverse(slow);
+        ListNode first = head;
+        while(second != null){
+            if(first.val != second.val){
                 return false;
             }
-            left++;
-            right--;
+            first = first.next;
+            second = second.next;
         }
         return true;
+    }
+
+     //reverse function
+    private ListNode reverse(ListNode head){
+            ListNode curr = head;
+            ListNode prev = null;
+            ListNode next = null;
+
+            while(curr != null){
+                next = curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = next;
+            }
+
+        return prev;
     }
 }
