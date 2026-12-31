@@ -1,36 +1,17 @@
 class Solution {
-
-    class Pair {
-        TreeNode node;
-        int depth;
-
-        Pair(TreeNode node, int depth) {
-            this.node = node;
-            this.depth = depth;
-        }
-    }
-
+    TreeNode ans = null;
     public TreeNode lcaDeepestLeaves(TreeNode root) {
-        return dfs(root).node;
+        int left = maxDepth(root.left);
+        int right = maxDepth(root.right);
+        if(left>right)lcaDeepestLeaves(root.left);
+        else if(left<right)lcaDeepestLeaves(root.right);
+        else if(left==right) ans= root;
+        return ans;
     }
-
-    public Pair dfs(TreeNode root) {
-
-        if (root == null) {
-            return new Pair(null, 0);
-        }
-
-        Pair left = dfs(root.left);
-        Pair right = dfs(root.right);
-
-        if (left.depth == right.depth) {
-            return new Pair(root, left.depth + 1);
-        }
-
-        if (left.depth > right.depth) {
-            return new Pair(left.node, left.depth + 1);
-        }
-
-        return new Pair(right.node, right.depth + 1);
+    public int maxDepth(TreeNode root){
+        if(root==null) return 0;
+        int left = maxDepth(root.left);
+        int right = maxDepth(root.right);
+        return 1+Math.max(left,right);
     }
 }
